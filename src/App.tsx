@@ -37,6 +37,7 @@ class CanvasErrorBoundary extends Component<
 
 const STAGE_OFFSETS = [0, 1 / 3, 2 / 3, 1];
 const STAGE_LABELS = ['01 ORIGIN', '02 BUILDS', '03 ENGINE', '04 IMPACT & HIRE'];
+const MOBILE_STAGE_LABELS = ['01', '02', '03', '04'];
 const UNLOCK_BADGES = [
   '7-NODE LANGGRAPH SYNCED',
   'PREPAI 100+ USERS BOOST',
@@ -485,20 +486,24 @@ export default function App() {
         )}
       </div>
 
-      {/* Persistent Bottom Quick-Stage Switcher */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 hidden sm:flex items-center gap-1 bg-black/90 border border-white/15 px-2 py-1 pointer-events-auto">
+      {/* Persistent Bottom Quick-Stage Switcher (Mobile + Desktop) */}
+      <div className="fixed bottom-2.5 sm:bottom-3 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 bg-black/92 backdrop-blur-md border border-white/15 px-1.5 sm:px-2 py-1 pointer-events-auto max-w-[95vw]">
         {STAGE_LABELS.map((label, idx) => (
           <button
             key={label}
             type="button"
             onClick={() => jumpToStage(idx)}
-            className={`px-2.5 py-1 text-[10px] font-mono tracking-wider transition-colors ${
+            className={`px-2.5 sm:px-2.5 py-1.5 sm:py-1 text-[10px] font-mono tracking-wider transition-colors whitespace-nowrap ${
               activeStage === idx
                 ? 'bg-[#ff1e38] text-white font-semibold'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            {label}
+            <span className="sm:hidden">
+              {MOBILE_STAGE_LABELS[idx]}{' '}
+              {activeStage === idx ? label.slice(3) : ''}
+            </span>
+            <span className="hidden sm:inline">{label}</span>
           </button>
         ))}
       </div>

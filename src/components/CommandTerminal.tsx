@@ -151,11 +151,11 @@ export function CommandTerminal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/80"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl border border-[#ff1e38]/60 bg-[#050407] shadow-[0_25px_90px_rgba(0,0,0,0.9)] overflow-hidden"
+        className="w-full max-w-2xl max-h-[88dvh] flex flex-col border border-[#ff1e38]/60 bg-[#050407] shadow-[0_25px_90px_rgba(0,0,0,0.9)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#0b080d]">
@@ -205,7 +205,7 @@ export function CommandTerminal({
           </button>
         </div>
 
-        <div className="h-72 overflow-y-auto p-4 space-y-3 font-mono text-xs">
+        <div className="h-52 sm:h-72 overflow-y-auto p-3.5 sm:p-4 space-y-3 font-mono text-xs flex-1">
           {lines.map((line) => (
             <div key={line.id}>
               {line.type === 'input' ? (
@@ -232,8 +232,8 @@ export function CommandTerminal({
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Type a command (help, projects, breakmyapi, skills, contact)..."
-            className="w-full bg-transparent text-xs font-mono text-white placeholder:text-slate-500 focus:outline-none"
+            placeholder="Type a command (help, projects, skills, contact)..."
+            className="w-full bg-transparent text-base sm:text-xs font-mono text-white placeholder:text-slate-500 focus:outline-none"
           />
           <button
             type="submit"

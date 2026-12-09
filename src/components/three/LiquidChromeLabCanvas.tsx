@@ -245,9 +245,11 @@ function useDragOrbit(initialY = 0, initialX = 0) {
     };
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
     return () => {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
     };
   }, []);
 
@@ -1653,7 +1655,7 @@ function CameraFlightRig({
   zoomRef: React.MutableRefObject<number>;
   mouseRef: React.MutableRefObject<{ x: number; y: number }>;
 }) {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const smoothed = useRef(0);
   const smoothedZoom = useRef(1);
   const smoothedMouse = useRef({ x: 0, y: 0 });
@@ -1685,7 +1687,24 @@ function CameraFlightRig({
     targetPos.lerpVectors(a.pos, b.pos, ease);
     targetLook.lerpVectors(a.look, b.look, ease);
 
-    offsetDir.subVectors(targetPos, targetLook).multiplyScalar(smoothedZoom.current);
+    // Portrait mobile camera adaptation: frame full 3D models cleanly on narrow screens
+    const aspect = size.width / Math.max(size.height, 1);
+    const portraitPull =
+      aspect < 1 ? THREE.MathUtils.clamp(1.04 / Math.pow(aspect, 0.42), 1.0, 1.58) : 1.0;
+
+    if (aspect < 0.85) {
+      const heroBlend =
+        1 - THREE.MathUtils.smoothstep(smoothed.current, 0.0, 0.28);
+      const mobileFactor =
+        heroBlend * THREE.MathUtils.clamp((0.85 - aspect) * 1.6, 0, 1);
+      targetPos.x += mobileFactor * 1.45;
+      targetLook.x += mobileFactor * 0.48;
+      targetLook.y += mobileFactor * 0.65;
+    }
+
+    offsetDir
+      .subVectors(targetPos, targetLook)
+      .multiplyScalar(smoothedZoom.current * portraitPull);
     targetPos.copy(targetLook).add(offsetDir);
 
     targetPos.x += smoothedMouse.current.x * 0.22;
@@ -1741,14 +1760,15 @@ export const LiquidChromeLabCanvas = memo(function LiquidChromeLabCanvas({
   }, []);
 
   return (
-    <div className="fixed inset-0 z-0">
+    <div className="fixed inset-0 z-0" style={{ touchAction: 'pan-y' }}>
       <Canvas
         dpr={[1, 1.25]}
-        camera={{ position: [-0.2, 0.1, 7.2], fov: 44, near: 0.1, far: 75 }}
+        style={{ touchAction: 'pan-y' }}
+        camera={{ position: [-0.2, 0.1, 7.2], fov: 44, near: 0.1, far: 85 }}
         gl={{ antialias: true, powerPreference: 'high-performance', stencil: false }}
       >
         <color attach="background" args={['#030305']} />
-        <fog attach="fog" args={['#030305', 14, 38]} />
+        <fog attach="fog" args={['#030305', 16, 44]} />
 
         <Environment resolution={64} frames={1}>
           <group rotation={[-Math.PI / 4, 0, 0.3]}>

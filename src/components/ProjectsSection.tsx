@@ -55,12 +55,12 @@ export function ProjectsSection({
           onSelectProject(project.id);
           onOpenProjectDetails(project);
         }}
-        className={`group max-w-[300px] w-full pointer-events-auto p-3 border transition-all duration-200 flex items-center gap-3 ${
+        className={`group lg:max-w-[300px] w-full pointer-events-auto p-2.5 sm:p-3 border transition-all duration-200 flex items-center gap-3 ${
           isRight ? 'flex-row-reverse text-right ml-auto' : 'text-left'
         } ${dimmed ? 'opacity-30' : 'opacity-100'} ${
           active
-            ? 'border-[#38bdf8]/65 bg-black/75 shadow-[0_0_26px_rgba(56,189,248,0.16)]'
-            : 'border-white/10 bg-black/45 hover:border-white/30 hover:bg-black/70'
+            ? 'border-[#38bdf8]/65 bg-black/80 backdrop-blur-sm shadow-[0_0_26px_rgba(56,189,248,0.16)]'
+            : 'border-white/15 bg-black/65 lg:bg-black/45 backdrop-blur-sm hover:border-white/30 hover:bg-black/70'
         }`}
       >
         {/* Project Preview Photo Thumbnail */}
@@ -115,11 +115,11 @@ export function ProjectsSection({
   };
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between px-6 sm:px-14 pt-20 pb-14 overflow-y-auto">
+    <div className="relative w-full h-full flex flex-col justify-between gap-3 px-4 sm:px-14 pt-16 sm:pt-20 pb-20 sm:pb-14 overflow-y-auto">
       {/* Slim Top Header + Domain Filter */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pointer-events-auto">
-        <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-slate-300">
-          02 // SELECTED BUILDS · CLICK CARD FOR DEMO &amp; DETAILS
+      <div className="flex flex-wrap items-center justify-between gap-2.5 pointer-events-auto">
+        <div className="text-[10px] font-mono uppercase tracking-[0.18em] sm:tracking-[0.22em] text-slate-300">
+          02 // SELECTED BUILDS · TAP CARD FOR DEMO
         </div>
 
         <div className="flex items-center gap-1">
@@ -154,12 +154,12 @@ export function ProjectsSection({
       </div>
 
       {/* Mobile / Tablet 2x2 Clean Grid */}
-      <div className="my-auto grid sm:grid-cols-2 gap-3 lg:hidden pointer-events-auto">
+      <div className="my-auto grid sm:grid-cols-2 gap-2.5 sm:gap-3 lg:hidden pointer-events-auto">
         {quadrantProjects.map((p, idx) => renderQuadrantCard(p, idx, 'left'))}
       </div>
 
       {/* Slim Single-Row Footer Bar: Active Preview + More Builds */}
-      <div className="max-w-6xl mx-auto w-full flex flex-wrap items-center justify-between gap-3 bg-black/80 border border-white/15 px-4 py-2 pointer-events-auto">
+      <div className="max-w-6xl mx-auto w-full flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 bg-black/85 backdrop-blur-sm border border-white/15 px-3 sm:px-4 py-2 pointer-events-auto">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="font-mono text-xs text-[#38bdf8] font-semibold uppercase shrink-0">
             {activeProject.title}

@@ -27,7 +27,7 @@ export function GameHudOverlay({
     <>
       {/* Top-Center Live Arcade Scoreboard during Gameplay */}
       {game.active && (
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-40 pointer-events-auto flex items-center gap-4 sm:gap-6 bg-[#07050a]/90 border border-[#ff1e38]/60 px-5 py-2.5 shadow-[0_0_30px_rgba(255,30,56,0.25)]">
+        <div className="fixed top-14 sm:top-16 left-1/2 -translate-x-1/2 z-40 pointer-events-auto flex items-center gap-3 sm:gap-6 bg-[#07050a]/92 backdrop-blur-md border border-[#ff1e38]/60 px-3.5 sm:px-5 py-2 sm:py-2.5 shadow-[0_0_30px_rgba(255,30,56,0.25)] max-w-[94vw]">
           <div className="text-center">
             <div className="text-[9px] font-mono text-slate-400 uppercase">SCORE</div>
             <div className="font-display text-lg sm:text-xl font-bold text-white leading-none">
@@ -70,16 +70,16 @@ export function GameHudOverlay({
 
       {/* Live Unlock Toast */}
       {game.active && game.lastUnlock && (
-        <div className="fixed top-32 left-1/2 -translate-x-1/2 z-40 pointer-events-none flex items-center gap-2 bg-black/85 border border-purple-400/60 px-3.5 py-1.5 text-[11px] font-mono text-purple-200 shadow-[0_0_20px_rgba(168,85,247,0.3)]">
-          <Sparkles className="w-3.5 h-3.5 text-[#38bdf8]" />
-          <span>SYNCED: {game.lastUnlock}</span>
+        <div className="fixed top-28 sm:top-32 left-1/2 -translate-x-1/2 z-40 pointer-events-none flex items-center justify-center gap-2 bg-black/85 border border-purple-400/60 px-3 sm:px-3.5 py-1.5 text-[10px] sm:text-[11px] font-mono text-purple-200 shadow-[0_0_20px_rgba(168,85,247,0.3)] max-w-[92vw] text-center">
+          <Sparkles className="w-3.5 h-3.5 text-[#38bdf8] shrink-0" />
+          <span className="truncate">SYNCED: {game.lastUnlock}</span>
         </div>
       )}
 
       {/* Subtle Bottom Instruction Banner while playing */}
       {game.active && (
-        <div className="fixed bottom-14 left-1/2 -translate-x-1/2 z-30 pointer-events-none bg-black/75 border border-white/15 px-3 py-1 text-[10px] font-mono tracking-[0.18em] text-[#38bdf8] uppercase">
-          CLICK THE ORBITING 3D ENERGY CORES TO BUILD YOUR MULTIPLIER
+        <div className="fixed bottom-16 sm:bottom-14 left-1/2 -translate-x-1/2 z-30 pointer-events-none bg-black/80 border border-white/15 px-3 py-1 text-[9px] sm:text-[10px] font-mono tracking-[0.14em] sm:tracking-[0.18em] text-[#38bdf8] uppercase max-w-[92vw] text-center">
+          TAP THE ORBITING 3D CORES TO BUILD YOUR MULTIPLIER
         </div>
       )}
 

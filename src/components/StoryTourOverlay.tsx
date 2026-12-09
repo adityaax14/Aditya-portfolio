@@ -96,12 +96,12 @@ export function StoryTourOverlay({
   const isLast = beatIndex === STORY_BEATS.length - 1;
 
   return (
-    <div className="fixed top-16 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-lg pointer-events-auto">
-      <div className="bg-[#06040a]/92 border border-[#ff1e38]/60 px-4 py-3 shadow-[0_12px_45px_rgba(0,0,0,0.85)] space-y-2">
-        <div className="flex items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-[#ff4d6d]">
-            <Sparkles className="w-3.5 h-3.5 text-[#38bdf8]" />
-            <span>GUIDED STORY TOUR · {beat.chapter}</span>
+    <div className="fixed top-14 sm:top-16 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-lg pointer-events-auto">
+      <div className="bg-[#06040a]/92 backdrop-blur-md border border-[#ff1e38]/60 px-3.5 sm:px-4 py-2.5 sm:py-3 shadow-[0_12px_45px_rgba(0,0,0,0.85)] space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#ff4d6d]">
+            <Sparkles className="w-3.5 h-3.5 text-[#38bdf8] shrink-0" />
+            <span>STORY TOUR · {beat.chapter}</span>
           </div>
 
           <div className="flex items-center gap-1.5">

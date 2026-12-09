@@ -52,11 +52,11 @@ export function RecruiterSummaryModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/80"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#060409] border border-[#ff1e38]/55 p-6 sm:p-8 space-y-6 shadow-[0_25px_90px_rgba(0,0,0,0.95)]"
+        className="w-full max-w-4xl max-h-[92dvh] overflow-y-auto bg-[#060409] border border-[#ff1e38]/55 p-4 sm:p-8 space-y-5 sm:space-y-6 shadow-[0_25px_90px_rgba(0,0,0,0.95)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -74,7 +74,7 @@ export function RecruiterSummaryModal({
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={copyEmail}

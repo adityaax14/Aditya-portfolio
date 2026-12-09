@@ -43,7 +43,7 @@ export function DetailModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl h-full bg-[#060408]/95 border-l border-[#ff1e38]/40 p-6 sm:p-8 overflow-y-auto flex flex-col justify-between gap-6 shadow-[-20px_0_70px_rgba(0,0,0,0.9)]"
+        className="w-full max-w-xl h-[100dvh] bg-[#060408]/95 border-l border-[#ff1e38]/40 p-4 sm:p-8 overflow-y-auto flex flex-col justify-between gap-6 shadow-[-20px_0_70px_rgba(0,0,0,0.9)]"
         onClick={(e) => e.stopPropagation()}
       >
         {payload.kind === 'project' && (

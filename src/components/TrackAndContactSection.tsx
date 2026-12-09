@@ -47,29 +47,29 @@ export function TrackAndContactSection({
   };
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between px-6 sm:px-14 pt-20 pb-16">
+    <div className="relative w-full h-full flex flex-col justify-between gap-4 px-4 sm:px-14 pt-16 sm:pt-20 pb-20 sm:pb-16 overflow-y-auto">
       {/* Top Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 pointer-events-auto">
+      <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4 pointer-events-auto">
         <div className="space-y-1">
-          <div className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#ff4d6d]">
+          <div className="text-[10px] font-mono uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#ff4d6d]">
             CHAPTER 04 // PRODUCTION IMPACT &amp; NEXT CHAPTER
           </div>
-          <h2 className="font-display font-light text-2xl sm:text-3xl uppercase tracking-[0.06em] text-white">
+          <h2 className="font-display font-light text-xl sm:text-3xl uppercase tracking-[0.06em] text-white">
             READY TO SHIP <span className="text-[#ff1e38]">//</span> HIRE ME
           </h2>
           <div className="w-16 h-[2px] bg-[#ff1e38]" />
         </div>
 
-        <div className="text-right font-mono text-[10px] tracking-[0.18em] text-slate-400">
+        <div className="text-left sm:text-right font-mono text-[10px] tracking-[0.16em] sm:tracking-[0.18em] text-slate-400">
           <div>DRAG RELAY TO INSPECT</div>
-          <div className="text-[#38bdf8]">CLICK BEACON TO TRANSMIT PULSE</div>
+          <div className="text-[#38bdf8]">TAP BEACON TO TRANSMIT PULSE</div>
         </div>
       </div>
 
-      {/* Left & Right Angled HUD Windows Flanking the Central 3D Singularity Portal */}
-      <div className="my-auto flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-6">
+      {/* Left & Right Angled HUD Windows Flanking the Central 3D Relay Beacon */}
+      <div className="my-auto flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5 sm:gap-6">
         {/* Left Panel: Experience & Leadership */}
-        <div className="hud-glass p-4 sm:p-5 w-full lg:w-[345px] lg:[transform:perspective(1100px)_rotateY(10deg)] space-y-3 pointer-events-auto">
+        <div className="hud-glass p-3.5 sm:p-5 w-full lg:w-[345px] lg:[transform:perspective(1100px)_rotateY(10deg)] space-y-2.5 sm:space-y-3 pointer-events-auto">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="font-mono text-[10px] tracking-[0.2em] text-[#ff4d6d] uppercase">
               EXPERIENCE &amp; LEADERSHIP //
@@ -164,7 +164,7 @@ export function TrackAndContactSection({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your Name"
-                className="w-full bg-black/75 border border-white/15 focus:border-[#ff1e38] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-none"
+                className="w-full bg-black/75 border border-white/15 focus:border-[#ff1e38] px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-white placeholder:text-slate-500 focus:outline-none"
               />
               <input
                 type="text"
@@ -172,7 +172,7 @@ export function TrackAndContactSection({
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="Subject"
-                className="w-full bg-black/75 border border-white/15 focus:border-[#ff1e38] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-none"
+                className="w-full bg-black/75 border border-white/15 focus:border-[#ff1e38] px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-white placeholder:text-slate-500 focus:outline-none"
               />
               <textarea
                 rows={2}
@@ -180,7 +180,7 @@ export function TrackAndContactSection({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Write your message..."
-                className="w-full bg-black/75 border border-white/15 focus:border-[#ff1e38] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-none resize-none"
+                className="w-full bg-black/75 border border-white/15 focus:border-[#ff1e38] px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-white placeholder:text-slate-500 focus:outline-none resize-none"
               />
               <button
                 type="submit"
