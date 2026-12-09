@@ -6,14 +6,91 @@ import { ProjectItem, PROJECTS } from '../../data/resume';
 
 const RED = '#ff1e38';
 
-const POD_FACTS = [
-  'BREAKMYAPI // 7-Node LangGraph + PG Checkpoints',
-  'PREPAI // 100+ Registered Users · -60% Latency',
-  'CABSHARE // 800+ Campus Rides · MERN Stack',
-  'PLAYLISTHUB // 3,000+ Study Visits Tracked',
-  'HYBRID RAG // BGE pgvector + PostgreSQL RRF',
-  'COMPETITIVE // 500+ LeetCode · Peak 1577',
-];
+const POD_BARRELS = [
+  {
+    label: 'PYTHON',
+    sub: 'FASTAPI · AI',
+    fact: 'PYTHON // FastAPI · Async Workers · 19 Pytest Suites',
+    accent: '#38bdf8',
+  },
+  {
+    label: 'NODE.JS',
+    sub: 'EXPRESS · REDIS',
+    fact: 'NODE.JS // Express · BullMQ Queues · WebRTC P2P',
+    accent: '#a855f7',
+  },
+  {
+    label: 'RAG',
+    sub: 'PGVECTOR · RRF',
+    fact: 'HYBRID RAG // BGE Embeddings + PostgreSQL FTS (RRF)',
+    accent: '#38bdf8',
+  },
+  {
+    label: 'LANGGRAPH',
+    sub: '7-NODE AGENTS',
+    fact: 'LANGGRAPH // 7-Node Checkpoints + Human Approval Gate',
+    accent: '#ff4d6d',
+  },
+  {
+    label: 'REACT',
+    sub: 'TS · NEXT.JS',
+    fact: 'REACT // TypeScript · Next.js · Three.js · Tailwind',
+    accent: '#38bdf8',
+  },
+  {
+    label: 'DOCKER',
+    sub: 'POSTGRES · CI',
+    fact: 'DOCKER // 6-Service Compose · Redis · PostgreSQL',
+    accent: '#a855f7',
+  },
+] as const;
+
+function createBarrelLabelTexture(label: string, sub: string, accent: string): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+
+  if (ctx) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw twice (0.25 and 0.75 around circumference) so label is crisp from every side
+    [256, 768].forEach((cx) => {
+      const boxW = 390;
+      const boxH = 152;
+      const bx = cx - boxW / 2;
+      const by = (canvas.height - boxH) / 2;
+
+      // Subtle translucent dark pill backing so text stays ultra legible over plasma glow
+      ctx.fillStyle = 'rgba(5, 4, 9, 0.58)';
+      ctx.fillRect(bx, by, boxW, boxH);
+
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(bx, by, boxW, boxH);
+
+      // Corner accent ticks
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 58px "Space Grotesk", Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+      ctx.shadowBlur = 8;
+      ctx.fillText(label, cx, 108);
+
+      ctx.fillStyle = accent;
+      ctx.font = '600 24px "JetBrains Mono", monospace';
+      ctx.shadowBlur = 4;
+      ctx.fillText(sub, cx, 166);
+      ctx.shadowBlur = 0;
+    });
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.anisotropy = 4;
+  tex.needsUpdate = true;
+  return tex;
+}
 
 function dampFactor(lambda: number, delta: number) {
   return 1 - Math.exp(-lambda * Math.min(delta, 0.05));
@@ -551,6 +628,11 @@ const OrbitalSculpture = memo(function OrbitalSculpture({
     });
   }, []);
 
+  const barrelTextures = useMemo(
+    () => POD_BARRELS.map((b) => createBarrelLabelTexture(b.label, b.sub, b.accent)),
+    []
+  );
+
   const pods = useMemo(
     () => [
       { pos: [-1.4, 0.35, 0.82] as [number, number, number], rot: [0.3, 0.2, 1.1] as [number, number, number], r: 0.38, len: 0.46 },
@@ -694,19 +776,19 @@ const OrbitalSculpture = memo(function OrbitalSculpture({
         </group>
       ))}
 
-      {/* Smooth Pinch-Free Capsule Pods + Gleaming Chrome End-Caps */}
+      {/* Smooth Pinch-Free Capsule Pods + Tech Stack Barrel Labels + Chrome End-Caps */}
       {pods.map((p, idx) => {
         const isSelected = activePod === idx;
+        const barrel = POD_BARRELS[idx];
         return (
-          <group key={idx} position={p.pos} rotation={p.rot}>
+          <group key={idx} position={p.pos} rotation={p.rot} scale={isSelected ? 1.14 : 1}>
             <mesh
-              scale={isSelected ? 1.15 : 1}
               material={plasmaMat}
               onClick={(e) => {
                 e.stopPropagation();
                 if (!drag.current.moved) {
                   setActivePod(idx);
-                  onSelectPodFact(POD_FACTS[idx]);
+                  onSelectPodFact(barrel.fact);
                 }
               }}
               onPointerOver={(e) => {
@@ -715,6 +797,17 @@ const OrbitalSculpture = memo(function OrbitalSculpture({
               }}
             >
               <capsuleGeometry args={[p.r, p.len, 14, 28]} />
+            </mesh>
+            {/* Etched Tech Stack Label Band wrapped seamlessly around the barrel waist */}
+            <mesh rotation={[0, -0.45, 0]} renderOrder={3}>
+              <cylinderGeometry args={[p.r * 1.032, p.r * 1.032, p.len * 0.94, 32, 1, true]} />
+              <meshBasicMaterial
+                map={barrelTextures[idx]}
+                transparent
+                depthWrite={false}
+                polygonOffset
+                polygonOffsetFactor={-1}
+              />
             </mesh>
             <mesh scale={1.15} material={haloMat}>
               <capsuleGeometry args={[p.r, p.len, 10, 20]} />
