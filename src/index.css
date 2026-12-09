@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    background-color: #030305;
+    color: #f1f5f9;
+    overflow-x: clip;
+  }
+}
+
+/* Subtle merged HUD panel for drawers & compact floating tags */
+.hud-glass {
+  background: rgba(6, 5, 8, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Gentle radial text legibility without hard box edges */
+.hud-scrim-soft {
+  background: radial-gradient(
+    ellipse 62% 78% at 18% 50%,
+    rgba(3, 3, 5, 0.68) 0%,
+    rgba(3, 3, 5, 0.28) 55%,
+    transparent 100%
+  );
+}
+
+/* Minimalist scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030305;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 30, 56, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 30, 56, 0.65);
+}
