@@ -1783,16 +1783,18 @@ function CameraFlightRig({
     // Portrait mobile camera adaptation: frame full 3D models cleanly on narrow screens
     const aspect = size.width / Math.max(size.height, 1);
     const portraitPull =
-      aspect < 1 ? THREE.MathUtils.clamp(1.04 / Math.pow(aspect, 0.42), 1.0, 1.58) : 1.0;
+      aspect < 1 ? THREE.MathUtils.clamp(1.12 / Math.pow(aspect, 0.48), 1.0, 1.85) : 1.0;
 
     if (aspect < 0.85) {
       const heroBlend =
         1 - THREE.MathUtils.smoothstep(smoothed.current, 0.0, 0.28);
       const mobileFactor =
         heroBlend * THREE.MathUtils.clamp((0.85 - aspect) * 1.6, 0, 1);
-      targetPos.x += mobileFactor * 1.45;
-      targetLook.x += mobileFactor * 0.48;
-      targetLook.y += mobileFactor * 0.65;
+      targetPos.x += mobileFactor * 2.05;
+      targetLook.x += mobileFactor * 0.98;
+      // Look slightly down so y=0 Orbital Core sits cleanly in upper portrait window above Hero card
+      targetLook.y -= mobileFactor * 0.92;
+      targetPos.y -= mobileFactor * 0.65;
     }
 
     offsetDir

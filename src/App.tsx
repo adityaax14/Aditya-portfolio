@@ -1,5 +1,5 @@
 import { Component, ReactNode, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
+import { Eye, EyeOff, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
 import { LiquidChromeLabCanvas } from './components/three/LiquidChromeLabCanvas';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -68,6 +68,7 @@ export default function App() {
   const [tourActive, setTourActive] = useState(false);
   const [tourBeatIndex, setTourBeatIndex] = useState(0);
   const [tourPaused, setTourPaused] = useState(false);
+  const [mobileHudHidden, setMobileHudHidden] = useState(false);
 
   const scrollRef = useRef(0);
   const scrollAnimRef = useRef<number | null>(null);
@@ -394,7 +395,11 @@ export default function App() {
 
       <div className="h-[360vh]" aria-hidden="true" />
 
-      <div className="fixed inset-0 z-20 pointer-events-none overflow-hidden">
+      <div
+        className={`fixed inset-0 z-20 pointer-events-none overflow-hidden transition-opacity duration-300 ${
+          mobileHudHidden ? 'opacity-0 invisible lg:opacity-100 lg:visible' : 'opacity-100 visible'
+        }`}
+      >
         <div
           className={`absolute inset-0 will-change-[opacity,transform] transition-all duration-500 ease-out ${
             activeStage === 0
@@ -487,16 +492,19 @@ export default function App() {
       </div>
 
       {/* Persistent Bottom Quick-Stage Switcher (Mobile + Desktop) */}
-      <div className="fixed bottom-2.5 sm:bottom-3 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 bg-black/92 backdrop-blur-md border border-white/15 px-1.5 sm:px-2 py-1 pointer-events-auto max-w-[95vw]">
+      <div className="fixed bottom-2.5 sm:bottom-3 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 bg-[#050409]/95 backdrop-blur-md border border-white/20 px-1.5 sm:px-2 py-1 shadow-[0_-8px_30px_rgba(0,0,0,0.9)] pointer-events-auto max-w-[95vw]">
         {STAGE_LABELS.map((label, idx) => (
           <button
             key={label}
             type="button"
-            onClick={() => jumpToStage(idx)}
+            onClick={() => {
+              setMobileHudHidden(false);
+              jumpToStage(idx);
+            }}
             className={`px-2.5 sm:px-2.5 py-1.5 sm:py-1 text-[10px] font-mono tracking-wider transition-colors whitespace-nowrap ${
               activeStage === idx
                 ? 'bg-[#ff1e38] text-white font-semibold'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-300 hover:text-white'
             }`}
           >
             <span className="sm:hidden">
@@ -506,6 +514,19 @@ export default function App() {
             <span className="hidden sm:inline">{label}</span>
           </button>
         ))}
+
+        <button
+          type="button"
+          onClick={() => setMobileHudHidden((h) => !h)}
+          className={`lg:hidden ml-0.5 px-2 py-1.5 border-l border-white/15 inline-flex items-center gap-1 text-[10px] font-mono uppercase transition-colors ${
+            mobileHudHidden ? 'text-[#38bdf8]' : 'text-slate-400'
+          }`}
+          title={mobileHudHidden ? 'Show Text UI' : 'Inspect Pure 3D'}
+          aria-label={mobileHudHidden ? 'Show Text UI' : 'Inspect Pure 3D'}
+        >
+          {mobileHudHidden ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+          <span>3D</span>
+        </button>
       </div>
 
       <StoryTourOverlay

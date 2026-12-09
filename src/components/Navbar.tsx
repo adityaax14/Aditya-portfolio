@@ -29,7 +29,7 @@ export function Navbar({
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-40 px-3.5 sm:px-10 py-3 sm:py-4 flex items-center justify-between gap-2 bg-gradient-to-b from-[#030305]/95 via-[#030305]/75 to-transparent pointer-events-none">
+      <header className="fixed top-0 inset-x-0 z-40 px-3.5 sm:px-10 py-2.5 sm:py-4 flex items-center justify-between gap-2 bg-[#030305]/92 backdrop-blur-md border-b border-white/10 lg:border-b-0 lg:backdrop-blur-none lg:bg-transparent lg:bg-gradient-to-b lg:from-[#030305]/95 lg:via-[#030305]/75 lg:to-transparent pointer-events-none">
         <button
           type="button"
           onClick={() => onJumpToStage(0)}

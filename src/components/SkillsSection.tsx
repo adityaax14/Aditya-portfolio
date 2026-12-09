@@ -7,10 +7,10 @@ export function SkillsSection({
   onOpenSkillDomain: (category: string, items: string[]) => void;
 }) {
   return (
-    <div className="relative w-full h-full flex flex-col justify-between gap-4 px-4 sm:px-14 pt-16 sm:pt-20 pb-20 sm:pb-16 overflow-y-auto">
-      <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4 pointer-events-auto">
-        <div className="space-y-0.5 max-w-xs bg-black/65 px-3 py-1.5 border-l-2 border-[#a855f7]">
-          <div className="text-[9px] font-mono uppercase tracking-[0.22em] text-purple-300/85">
+    <div className="relative w-full h-full flex flex-col justify-start lg:justify-between gap-3.5 sm:gap-4 px-4 sm:px-14 pt-16 sm:pt-20 pb-24 sm:pb-16 overflow-y-auto">
+      <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-4 pointer-events-auto">
+        <div className="space-y-0.5 max-w-xs bg-[#06050c]/90 backdrop-blur-md px-3 py-1.5 border border-white/10 border-l-2 border-l-[#a855f7]">
+          <div className="text-[9px] font-mono uppercase tracking-[0.22em] text-purple-300">
             03 // THE ENGINE
           </div>
           <h2 className="font-display font-light text-lg sm:text-2xl uppercase tracking-[0.06em] text-white">
@@ -18,7 +18,7 @@ export function SkillsSection({
           </h2>
         </div>
 
-        <div className="text-left sm:text-right font-mono bg-black/65 px-3 py-1.5 border-l-2 sm:border-l-0 sm:border-r-2 border-[#a855f7]">
+        <div className="text-left sm:text-right font-mono bg-[#06050c]/90 backdrop-blur-md px-3 py-1.5 border border-white/10 border-l-2 sm:border-l border-l-[#a855f7] sm:border-r-2 sm:border-r-[#a855f7]">
           <div className="text-[9px] tracking-[0.18em] text-slate-400 uppercase">
             {PROFILE.education.institution}
           </div>
@@ -31,7 +31,7 @@ export function SkillsSection({
       </div>
 
       {/* Sleek Minimal Left & Right Panels Flanking AD-07 Reactor */}
-      <div className="my-auto flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5 sm:gap-6">
+      <div className="lg:my-auto flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5 sm:gap-6">
         {/* Left: Compact Clickable Skill Domains (no cramped pill flood!) */}
         <div className="hud-glass p-3.5 sm:p-5 w-full lg:w-[310px] border-purple-500/30 lg:[transform:perspective(1100px)_rotateY(10deg)] space-y-2 pointer-events-auto">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">

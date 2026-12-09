@@ -47,11 +47,11 @@ export function TrackAndContactSection({
   };
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between gap-4 px-4 sm:px-14 pt-16 sm:pt-20 pb-20 sm:pb-16 overflow-y-auto">
+    <div className="relative w-full h-full flex flex-col justify-start lg:justify-between gap-3.5 sm:gap-4 px-4 sm:px-14 pt-16 sm:pt-20 pb-24 sm:pb-16 overflow-y-auto">
       {/* Top Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4 pointer-events-auto">
+      <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-4 pointer-events-auto bg-[#06050c]/90 backdrop-blur-md border border-white/15 p-3 lg:bg-transparent lg:backdrop-blur-none lg:border-0 lg:p-0">
         <div className="space-y-1">
-          <div className="text-[10px] font-mono uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#ff4d6d]">
+          <div className="text-[10px] font-mono uppercase tracking-[0.18em] sm:tracking-[0.24em] text-[#ff4d6d]">
             CHAPTER 04 // PRODUCTION IMPACT &amp; NEXT CHAPTER
           </div>
           <h2 className="font-display font-light text-xl sm:text-3xl uppercase tracking-[0.06em] text-white">
@@ -60,14 +60,14 @@ export function TrackAndContactSection({
           <div className="w-16 h-[2px] bg-[#ff1e38]" />
         </div>
 
-        <div className="text-left sm:text-right font-mono text-[10px] tracking-[0.16em] sm:tracking-[0.18em] text-slate-400">
+        <div className="text-left sm:text-right font-mono text-[10px] tracking-[0.16em] sm:tracking-[0.18em] text-slate-300">
           <div>DRAG RELAY TO INSPECT</div>
           <div className="text-[#38bdf8]">TAP BEACON TO TRANSMIT PULSE</div>
         </div>
       </div>
 
       {/* Left & Right Angled HUD Windows Flanking the Central 3D Relay Beacon */}
-      <div className="my-auto flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5 sm:gap-6">
+      <div className="lg:my-auto flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5 sm:gap-6">
         {/* Left Panel: Experience & Leadership */}
         <div className="hud-glass p-3.5 sm:p-5 w-full lg:w-[345px] lg:[transform:perspective(1100px)_rotateY(10deg)] space-y-2.5 sm:space-y-3 pointer-events-auto">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">

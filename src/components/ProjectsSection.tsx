@@ -59,8 +59,8 @@ export function ProjectsSection({
           isRight ? 'flex-row-reverse text-right ml-auto' : 'text-left'
         } ${dimmed ? 'opacity-30' : 'opacity-100'} ${
           active
-            ? 'border-[#38bdf8]/65 bg-black/80 backdrop-blur-sm shadow-[0_0_26px_rgba(56,189,248,0.16)]'
-            : 'border-white/15 bg-black/65 lg:bg-black/45 backdrop-blur-sm hover:border-white/30 hover:bg-black/70'
+            ? 'border-[#38bdf8]/75 bg-[#06050c]/95 backdrop-blur-md shadow-[0_0_26px_rgba(56,189,248,0.18)]'
+            : 'border-white/15 bg-[#06050c]/90 lg:bg-black/45 backdrop-blur-md hover:border-white/30 hover:bg-black/70'
         }`}
       >
         {/* Project Preview Photo Thumbnail */}
@@ -115,10 +115,10 @@ export function ProjectsSection({
   };
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between gap-3 px-4 sm:px-14 pt-16 sm:pt-20 pb-20 sm:pb-14 overflow-y-auto">
+    <div className="relative w-full h-full flex flex-col justify-start lg:justify-between gap-3 px-4 sm:px-14 pt-16 sm:pt-20 pb-24 sm:pb-14 overflow-y-auto">
       {/* Slim Top Header + Domain Filter */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 pointer-events-auto">
-        <div className="text-[10px] font-mono uppercase tracking-[0.18em] sm:tracking-[0.22em] text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 pointer-events-auto bg-[#06050b]/90 backdrop-blur-md border border-white/15 p-2.5 lg:bg-transparent lg:backdrop-blur-none lg:border-0 lg:p-0">
+        <div className="text-[10px] font-mono uppercase tracking-[0.16em] sm:tracking-[0.22em] text-slate-200">
           02 // SELECTED BUILDS · TAP CARD FOR DEMO
         </div>
 
@@ -154,12 +154,12 @@ export function ProjectsSection({
       </div>
 
       {/* Mobile / Tablet 2x2 Clean Grid */}
-      <div className="my-auto grid sm:grid-cols-2 gap-2.5 sm:gap-3 lg:hidden pointer-events-auto">
+      <div className="lg:my-auto grid sm:grid-cols-2 gap-2.5 sm:gap-3 lg:hidden pointer-events-auto">
         {quadrantProjects.map((p, idx) => renderQuadrantCard(p, idx, 'left'))}
       </div>
 
       {/* Slim Single-Row Footer Bar: Active Preview + More Builds */}
-      <div className="max-w-6xl mx-auto w-full flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 bg-black/85 backdrop-blur-sm border border-white/15 px-3 sm:px-4 py-2 pointer-events-auto">
+      <div className="max-w-6xl mx-auto w-full flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 bg-[#06050c]/95 backdrop-blur-md border border-white/15 px-3 sm:px-4 py-2.5 pointer-events-auto">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="font-mono text-xs text-[#38bdf8] font-semibold uppercase shrink-0">
             {activeProject.title}
